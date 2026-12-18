@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111916">
+    <title>EcoBin 1.0 — Interactive Product Explorer</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="EcoBin home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M8 9h16l-1.3 16H9.3L8 9Zm3-4h10l1 3H10l1-3Zm2 8v8m6-8v8" /></svg>
+          </span>
+          <span class="brand-name">ecobin<span class="brand-dot">.</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="model-tag"><span class="status-dot"></span> PRODUCT EXPLORER</span>
+          <span class="topbar-divider"></span>
+          <span class="model-version">MODEL 1.0 <span>·</span> 2025</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> BUILT TO BE REBUILT</div>
+            <h1>A smarter kind<br>of <span>throwaway.</span></h1>
+            <p class="intro-copy">A closer look at the materials and mechanisms that make EcoBin work. Select a part to explore its role in the system.</p>
+          </div>
+          <div class="intro-meta">
+            <span class="meta-label">DESIGN STUDY</span>
+            <span class="meta-value">Circular by construction</span>
+            <span class="meta-detail">Reinforced paperboard · formed metal</span>
+          </div>
+        </section>
+
+        <section class="workspace" aria-label="Interactive EcoBin model">
+          <div class="viewer-column">
+            <div class="viewer-toolbar">
+              <div class="viewer-heading">
+                <span class="live-dot"></span>
+                <span>ASSEMBLY VIEW</span>
+                <span class="toolbar-separator">/</span>
+                <span class="view-state" id="view-state">EXTERIOR</span>
+              </div>
+              <button class="xray-toggle" id="xray-toggle" type="button" aria-pressed="false">
+                <span class="xray-icon" aria-hidden="true">◉</span>
+                <span class="toggle-label">X-ray view</span>
+                <span class="switch" aria-hidden="true"><span></span></span>
+              </button>
+            </div>
+
+            <div class="model-stage" id="model-stage">
+              <div class="stage-grid" aria-hidden="true"></div>
+              <div class="stage-caption stage-caption-left"><span class="caption-rule"></span> FRONT ELEVATION <span>01 / 01</span></div>
+              <div class="scale-marker" aria-hidden="true"><span></span><i>400 mm</i></div>
+              <svg class="ecobin-model" id="ecobin-model" viewBox="0 0 900 640" role="img" aria-label="Interactive illustration of the EcoBin 1.0 smart recycling bin">
+                <defs>
+                  <linearGradient id="cardboard" x1="0" y1="0" x2="1" y2="0.8">
+                    <stop offset="0" stop-color="#c9945d"/>
+                    <stop offset=".18" stop-color="#e0b77e"/>
+                    <stop offset=".52" stop-color="#c79560"/>
+                    <stop offset=".8" stop-color="#aa7748"/>
+                    <stop offset="1" stop-color="#8e603d"/>
+                  </linearGradient>
+                  <linearGradient id="cardboardFront" x1="0" y1="0" x2=".95" y2="1">
+                    <stop offset="0" stop-color="#e7c18d"/>
+                    <stop offset=".5" stop-color="#d4a674"/>
+                    <stop offset="1" stop-color="#b68150"/>
+                  </linearGradient>
+                  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#56625e"/>
+                    <stop offset=".22" stop-color="#d6d9d3"/>
+                    <stop offset=".45" stop-color="#87928d"/>
+                    <stop offset=".68" stop-color="#e1e3dc"/>
+                    <stop offset="1" stop-color="#626e68"/>
+                  </linearGradient>
+                  <linearGradient id="darkMetal" x1="0" y1="0" x2="0" y2="1">
+                    <stop stop-color="#697672"/>
+                    <stop offset="1" stop-color="#283531"/>
+                  </linearGradient>
+                  <linearGradient id="lidGradient" x1="0" y1="0" x2=".4" y2="1">
+                    <stop stop-color="#eed4ad"/>
+                    <stop offset=".55" stop-color="#d8b484"/>
+                    <stop offset="1" stop-color="#a9784c"/>
+                  </linearGradient>
+                  <linearGradient id="binBlue" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#82b8b2"/>
+                    <stop offset="1" stop-color="#3c7774"/>
+                  </linearGradient>
+                  <linearGradient id="binGreen" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#b4bc83"/>
+                    <stop offset="1" stop-color="#75804e"/>
+                  </linearGradient>
+                  <linearGradient id="board" x1="0" y1="0" x2="0" y2="1">
+                    <stop stop-color="#345e4d"/>
+                    <stop offset="1" stop-color="#193b32"/>
+                  </linearGradient>
+                  <pattern id="paperFibers" width="36" height="36" patternUnits="userSpaceOnUse">
+                    <path d="M2 5h12m9 7h8M5 25h18m8 6h3M24 2h5" stroke="#67472d" stroke-opacity=".13" stroke-width=".8"/>
+                    <path d="M18 2v3M3 16l2 1m24 3-3 1M14 32l1-2" stroke="#fff1d8" stroke-opacity=".25" stroke-width=".7"/>
+                    <circle cx="7" cy="8" r=".7" fill="#6c4a31" fill-opacity=".2"/>
+                  </pattern>
+                  <pattern id="perforations" width="8" height="8" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="1" fill="#d9e3dd" opacity=".55"/>
+                  </pattern>
+                  <filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%">
+                    <feGaussianBlur stdDeviation="13"/>
+                  </filter>
+                  <filter id="partShadow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#101714" flood-opacity=".28"/>
+                  </filter>
+                  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="5" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                  <clipPath id="bodyClip"><path d="M292 172 593 192 593 541 292 526Z"/></clipPath>
+                </defs>
+
+                <ellipse cx="457" cy="572" rx="219" ry="29" fill="#030806" opacity=".42" filter="url(#softShadow)"/>
+                <ellipse cx="452" cy="567" rx="174" ry="17" fill="#1b2721" opacity=".6"/>
+
+                <g class="external-part" data-component="ultrasonic" tabindex="0" role="button" aria-label="Ultrasonic sensor">
+                  <path class="wire xray-only" d="M382 156C350 129 309 139 283 177" fill="none" stroke="#df8256" stroke-width="3" stroke-dasharray="4 5"/>
+                  <g class="exploded-piece">
+                    <path d="M132 167h63l9 12v23l-9 10h-63l-9-10v-23z" fill="#263832" stroke="#9ba9a1" stroke-width="2" filter="url(#partShadow)"/>
+                    <path d="M140 174h18v27h-18zm27 0h18v27h-18z" fill="#15241f" stroke="#6b8277" stroke-width="1.5"/>
+                    <circle cx="149" cy="187.5" r="8" fill="#aec3b6"/><circle cx="176" cy="187.5" r="8" fill="#aec3b6"/>
+                    <circle cx="149" cy="187.5" r="5.8" fill="#536f64"/><circle cx="176" cy="187.5" r="5.8" fill="#536f64"/>
+                    <path d="M141 211v7m37-7v7" stroke="#a2aaa0" stroke-width="2"/>
+                  </g>
+                  <g class="attached-piece">
+                    <path d="M381 155h44l5 8v13h-54v-13z" fill="#263832" stroke="#a7b3aa" stroke-width="2"/>
+                    <circle cx="393" cy="164" r="5.5" fill="#b9c9bd"/><circle cx="413" cy="164" r="5.5" fill="#b9c9bd"/>
+                  </g>
+                  <circle class="part-hit" cx="164" cy="190" r="42"/>
+                </g>
+
+                <g class="external-part" data-component="servo" tabindex="0" role="button" aria-label="Lid servo motor">
+                  <path class="wire xray-only" d="M573 202c94-31 114 0 135 50" fill="none" stroke="#e2bb67" stroke-width="3" stroke-dasharray="4 5"/>
+                  <g class="exploded-piece">
+                    <path d="M723 235h67l13 12v56l-13 12h-67l-11-12v-56z" fill="#35443e" stroke="#b8c2b9" stroke-width="2" filter="url(#partShadow)"/>
+                    <path d="M736 245h40v48h-40z" fill="#202c27" stroke="#75847b"/>
+                    <path d="M745 255h21v28h-21z" fill="#596b62"/>
+                    <circle cx="756" cy="269" r="8" fill="#a2ada4"/>
+                    <path d="M756 269h31m-31 0-19-19m19 19-17 20" fill="none" stroke="#d4d8cf" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M728 236v-9m56 9v-9" stroke="#d6d9d3" stroke-width="2"/>
+                  </g>
+                  <g class="attached-piece">
+                    <path d="M544 190h35v35h-35z" fill="#35443e" stroke="#a8b5aa" stroke-width="2"/>
+                    <circle cx="562" cy="207" r="8" fill="#9ea9a0"/>
+                  </g>
+                  <circle class="part-hit" cx="756" cy="271" r="48"/>
+                </g>
+
+                <g class="external-part" data-component="arduino" tabindex="0" role="button" aria-label="Arduino control board">
+                  <path class="wire xray-only" d="M515 278c93 19 112 56 135 105" fill="none" stroke="#69ad8d" stroke-width="3" stroke-dasharray="4 5"/>
+                  <g class="exploded-piece" filter="url(#partShadow)">
+                    <rect x="713" y="385" width="117" height="91" rx="5" fill="url(#board)" stroke="#b6c3b4" stroke-width="2"/>
+                    <rect x="749" y="405" width="38" height="44" rx="3" fill="#202824" stroke="#839486"/>
+                    <rect x="718" y="401" width="20" height="15" rx="2" fill="#bac4bc"/>
+                    <rect x="718" y="428" width="20" height="29" rx="2" fill="#929d94"/>
+                    <path d="M745 400h47m-47 55h47m-50-47h-9m-4 9h-10m82-16h10m-9 27h10" stroke="#c6a960" stroke-width="1.5"/>
+                    <circle cx="744" cy="394" r="2" fill="#dbca77"/><circle cx="798" cy="394" r="2" fill="#dbca77"/>
+                    <circle cx="744" cy="467" r="2" fill="#dbca77"/><circle cx="798" cy="467" r="2" fill="#dbca77"/>
+                    <path d="M730 385v-8m18 8v-8m18 8v-8m18 8v-8m18 8v-8" stroke="#e1b552" stroke-width="2"/>
+                  </g>
+                  <g class="attached-piece">
+                    <rect x="465" y="259" width="75" height="54" rx="4" fill="url(#board)" stroke="#a5b7a4" stroke-width="2"/>
+                    <rect x="488" y="271" width="25" height="27" rx="2" fill="#1e2823" stroke="#839486"/>
+                    <path d="M473 267h8m-8 9h8m-8 9h8m-8 9h8m51-26h8m-8 9h8m-8 9h8" stroke="#d2bd67" stroke-width="1.5"/>
+                  </g>
+                  <circle class="part-hit" cx="771" cy="429" r="58"/>
+                </g>
+
+                <g class="external-part" data-component="hinges" tabindex="0" role="button" aria-label="Metal hinge and brackets">
+                  <path d="M602 190v-21m0 357v20" stroke="#b8c5bb" stroke-width="2" stroke-dasharray="4 5" class="xray-only"/>
+                  <g class="exploded-piece" filter="url(#partShadow)">
+                    <path d="M106 407h22v72h-22zm62 0h22v72h-22z" fill="url(#metal)" stroke="#e6e9e1" stroke-width="1.4"/>
+                    <path d="M128 419h40v17h-40zm0 40h40v17h-40z" fill="url(#darkMetal)"/>
+                    <circle cx="117" cy="418" r="3" fill="#303c37"/><circle cx="117" cy="468" r="3" fill="#303c37"/>
+                    <circle cx="179" cy="418" r="3" fill="#303c37"/><circle cx="179" cy="468" r="3" fill="#303c37"/>
+                  </g>
+                  <g class="attached-piece">
+                    <path d="M584 193h19v50h-19zm0 298h19v49h-19z" fill="url(#metal)" stroke="#edf0e9" stroke-width="1.2"/>
+                    <path d="M584 210h-13v14h13m0 294h-13v14h13" fill="none" stroke="#909e96" stroke-width="3"/>
+                  </g>
+                  <circle class="part-hit" cx="145" cy="443" r="43"/>
+                </g>
+
+                <g class="bin-body" data-component="shell" tabindex="0" role="button" aria-label="Reinforced cardboard shell">
+                  <path class="side-panel" d="M576 191 621 174v354l-45 18z" fill="url(#cardboard)" stroke="#8f6541" stroke-width="2"/>
+                  <path d="M576 191 621 174v354l-45 18z" fill="url(#paperFibers)" opacity=".55"/>
+                  <path class="front-shell" d="M292 172 576 191v354l-284-19z" fill="url(#cardboardFront)" stroke="#7e5637" stroke-width="2"/>
+                  <path d="M292 172 576 191v354l-284-19z" fill="url(#paperFibers)" opacity=".75"/>
+                  <path d="M304 184 564 201v328l-260-17z" fill="none" stroke="#f4dcb8" stroke-opacity=".43" stroke-width="2"/>
+                  <path d="m292 172 284 19 45-17-294-19z" fill="#e1be91" stroke="#8f6845" stroke-width="2"/>
+                  <path d="M303 166 579 184l29-11-277-18z" fill="url(#lidGradient)" stroke="#92704c" stroke-width="2"/>
+                  <path d="M316 161 580 178" stroke="#f5dfbd" stroke-width="3" opacity=".55"/>
+                  <path d="M292 511 576 528l45-17-284-18z" fill="#98704d" stroke="#765338" stroke-width="2"/>
+                  <path d="M314 534 574 550l47-23-45 18-284-19z" fill="#815b3b" opacity=".8"/>
+                  <path d="M318 253 548 267M317 477l230 15" stroke="#875d3a" stroke-opacity=".45" stroke-width="2"/>
+                  <path d="M313 248 548 263M313 481l235 15" stroke="#f4d9af" stroke-opacity=".5" stroke-width="1"/>
+                  <path d="M307 177v335m261-318v331" stroke="#f7dfb9" stroke-opacity=".32" stroke-width="1.2"/>
+                  <path d="m311 310 242 16" stroke="#f2dec0" stroke-opacity=".4" stroke-width="1"/>
+                  <g class="brand-stamp">
+                    <path d="m347 341 7 11 7-11-7-10z" fill="none" stroke="#70513a" stroke-width="1.6"/>
+                    <path d="m353 341 2 3 2-3-2-3z" fill="#70513a"/>
+                    <text x="367" y="347" font-size="12" letter-spacing="2.1" fill="#60452f">ECOBIN</text>
+                    <text x="348" y="365" font-size="7.5" letter-spacing="1.7" fill="#795c40">FSC MIX · REINFORCED FIBRE</text>
+                  </g>
+                  <g class="body-rivets" fill="#8a6544">
+                    <circle cx="306" cy="203" r="2.2"/><circle cx="560" cy="220" r="2.2"/>
+                    <circle cx="306" cy="490" r="2.2"/><circle cx="560" cy="507" r="2.2"/>
+                  </g>
+                  <circle class="part-hit" cx="434" cy="364" r="150"/>
+                </g>
+
+                <g class="outer-shell-overlay xray-only" pointer-events="none">
+                  <path d="M292 172 576 191v354l-284-19z" fill="#8eae9d" fill-opacity=".15" stroke="#aad0b9" stroke-opacity=".48" stroke-width="2"/>
+                  <path d="M576 191 621 174v354l-45 18z" fill="#aec7b9" fill-opacity=".09" stroke="#c3d5ca" stroke-opacity=".3"/>
+                </g>
+
+                <g class="internal-assembly xray-only">
+                  <g class="internal-part" data-component="frame" tabindex="0" role="button" aria-label="Aluminum support frame">
+                    <path d="M320 202 320 512m226-295v308M321 222 546 237m-225 257 225 15" fill="none" stroke="url(#metal)" stroke-width="9"/>
+                    <path d="M320 202 320 512m226-295v308M321 222 546 237m-225 257 225 15" fill="none" stroke="#e4e6df" stroke-opacity=".72" stroke-width="1.5"/>
+                    <path d="M316 202h9m-9 309h9m222-294h9m-9 310h9" stroke="#edf0e9" stroke-width="2"/>
+                    <circle class="part-hit" cx="431" cy="365" r="145"/>
+                  </g>
+
+                  <g class="internal-part" data-component="compartments" tabindex="0" role="button" aria-label="Dual recycling compartments">
+                    <path d="M337 346 428 352v145l-91-6z" fill="url(#binBlue)" stroke="#ccded5" stroke-width="2"/>
+                    <path d="M433 352 526 358v145l-93-6z" fill="url(#binGreen)" stroke="#d7ddba" stroke-width="2"/>
+                    <path d="M337 346 428 352l13-14-91-7z" fill="#8bbcb1" stroke="#d5e0d4" stroke-width="1.6"/>
+                    <path d="M433 352 526 358l13-14-93-7z" fill="#c1c894" stroke="#e0e5c4" stroke-width="1.6"/>
+                    <path d="m349 365 68 4v100l-68-4z" fill="none" stroke="#d4e5dc" stroke-opacity=".5"/>
+                    <path d="m445 371 69 4v99l-69-4z" fill="none" stroke="#e1e5c9" stroke-opacity=".52"/>
+                    <path d="m353 395 25-18 25 21-1 35-25 16-23-18z" fill="#d5e1d6" opacity=".28"/>
+                    <path d="m451 406 22-20 27 17-2 34-23 13-22-17z" fill="#e3e7d0" opacity=".26"/>
+                    <path d="M357 351v15m66-11v16m19-13v15m69-10v16" stroke="#e4e9dc" stroke-width="1.4" opacity=".8"/>
+                    <text x="354" y="484" class="svg-label">PAPER / PLASTIC</text>
+                    <text x="451" y="490" class="svg-label">MIXED RECYCLING</text>
+                    <circle class="part-hit" cx="432" cy="420" r="77"/>
+                  </g>
+
+                  <g class="internal-part" data-component="hinges" tabindex="0" role="button" aria-label="Metal hinge and brackets">
+                    <path d="M583 198v54m0 259v52" stroke="url(#metal)" stroke-width="12"/>
+                    <path d="M581 211h-23v15h23m0 297h-23v15h23" fill="none" stroke="url(#darkMetal)" stroke-width="7"/>
+                    <circle cx="582" cy="218" r="4" fill="#d7ddd4"/><circle cx="582" cy="508" r="4" fill="#d7ddd4"/>
+                    <circle class="part-hit" cx="583" cy="370" r="35"/>
+                  </g>
+
+                  <g class="internal-part" data-component="wiring" tabindex="0" role="button" aria-label="Sensor and actuator wiring">
+                    <path d="M423 173C435 199 475 210 496 265M560 208c-4 44 10 54-3 73m-65 41c16 30 55 27 69 61m-133-80c-12 17-5 41 13 51" fill="none" stroke="#d9854c" stroke-width="3.1"/>
+                    <path d="M427 174c12 26 52 37 73 92m60-58c-4 44 10 54-3 73m-65 41c16 30 55 27 69 61" fill="none" stroke="#e2c76f" stroke-width="2.3"/>
+                    <path d="M426 175c13 26 51 37 72 92" fill="none" stroke="#74a988" stroke-width="1.8"/>
+                    <circle cx="423" cy="173" r="4" fill="#d9e4d9"/><circle cx="493" cy="266" r="4" fill="#d9e4d9"/>
+                    <circle class="part-hit" cx="480" cy="284" r="76"/>
+                  </g>
+
+                  <g class="internal-part" data-component="servo" tabindex="0" role="button" aria-label="Lid servo motor">
+                    <path d="M545 194h34v37h-34z" fill="#35443e" stroke="#c0cbc1" stroke-width="2"/>
+                    <circle cx="562" cy="210" r="8" fill="#aab5ac"/>
+                    <path d="M562 210 581 182" stroke="#dce0d8" stroke-width="4" stroke-linecap="round"/>
+                    <circle class="part-hit" cx="561" cy="210" r="30"/>
+                  </g>
+                </g>
+
+                <g class="top-lid" data-component="lid" tabindex="0" role="button" aria-label="Automatic lift lid">
+                  <path d="M279 141 570 160l64-25-290-19z" fill="url(#lidGradient)" stroke="#79593c" stroke-width="2"/>
+                  <path d="M279 141 570 160v24l-290-19z" fill="#a6774d" stroke="#805d3e" stroke-width="1.5"/>
+                  <path d="M570 160 634 135v21l-64 28z" fill="#9e7148" stroke="#805d3e" stroke-width="1.5"/>
+                  <path d="M294 139 571 157l47-18-275-18z" fill="url(#paperFibers)" opacity=".58"/>
+                  <path d="m305 132 265 17" stroke="#f8e6c6" stroke-opacity=".65" stroke-width="3"/>
+                  <path d="M412 142 462 145" stroke="#735638" stroke-opacity=".45" stroke-width="1.2"/>
+                  <path d="M433 134h37v8l-37-2z" fill="#35443e" stroke="#d1d6cc" stroke-width="1.4"/>
+                  <circle cx="443" cy="138" r="2.5" fill="#9fc6a9"/><circle cx="459" cy="139" r="2.5" fill="#9fc6a9"/>
+                  <circle class="part-hit" cx="456" cy="145" r="81"/>
+                </g>
+
+                <g class="model-indicator" pointer-events="none">
+                  <path d="m630 128 23-10v26l-23 10z" fill="#b3c09d" stroke="#273630" stroke-width="2"/>
+                  <circle cx="641" cy="130" r="4" fill="#cce9b8" filter="url(#glow)"/>
+                </g>
+                <g class="xray-callouts xray-only" pointer-events="none">
+                  <path d="M188 229h68l37 33" fill="none" stroke="#b8d3c4" stroke-width="1.2" stroke-dasharray="3 4"/>
+                  <text x="122" y="244" class="svg-callout">01  DISTANCE SENSOR</text>
+                  <path d="M692 305h-45l-63-75" fill="none" stroke="#b8d3c4" stroke-width="1.2" stroke-dasharray="3 4"/>
+                  <text x="698" y="319" class="svg-callout">02  SERVO ACTUATOR</text>
+                  <path d="M687 459h-64l-97-153" fill="none" stroke="#b8d3c4" stroke-width="1.2" stroke-dasharray="3 4"/>
+                  <text x="691" y="473" class="svg-callout">03  CONTROL LOGIC</text>
+                </g>
+              </svg>
+              <div class="stage-note" id="stage-note"><span class="note-icon">↗</span> Select a component on the model or in the parts list</div>
+              <div class="stage-legend" id="stage-legend">
+                <span><i class="legend-swatch cardboard-swatch"></i> REINFORCED PAPERBOARD</span>
+                <span><i class="legend-swatch metal-swatch"></i> FORMED METAL</span>
+              </div>
+            </div>
+
+            <div class="viewer-footer">
+              <span><span class="footer-led"></span> INTERACTIVE MODEL</span>
+              <span>CLICK A PART TO INSPECT <i>↗</i></span>
+            </div>
+          </div>
+
+          <aside class="inspector" aria-label="Component inspector">
+            <div class="inspector-top">
+              <div>
+                <div class="section-kicker">SYSTEM BREAKDOWN</div>
+                <h2>Parts &amp; materials</h2>
+              </div>
+              <span class="part-count"><strong id="part-count">09</strong><small>PARTS</small></span>
+            </div>
+            <p class="inspector-intro">Choose any part to see where it sits and how it works with the rest of the bin.</p>
+
+            <div class="parts-section">
+              <div class="list-heading"><span>STRUCTURE &amp; SORTING</span><span>05</span></div>
+              <div class="parts-list" id="structure-list"></div>
+            </div>
+            <div class="parts-section electronics-section">
+              <div class="list-heading"><span>SENSING &amp; CONTROL</span><span>04</span></div>
+              <div class="parts-list" id="electronics-list"></div>
+            </div>
+
+            <div class="detail-card" id="detail-card" aria-live="polite">
+              <div class="detail-card-top">
+                <div>
+                  <div class="detail-kicker" id="detail-kicker">SELECT A COMPONENT</div>
+                  <h3 id="detail-title">Your EcoBin, inside out.</h3>
+                </div>
+                <span class="detail-index" id="detail-index">—</span>
+              </div>
+              <p class="detail-description" id="detail-description">Explore the assembly by selecting a part from the list or directly on the model.</p>
+              <div class="detail-divider"></div>
+              <div class="detail-row"><span>PURPOSE</span><p id="detail-purpose">Every part has a job.</p></div>
+              <div class="detail-row"><span>CONNECTED TO</span><p id="detail-connections">Select a part to trace its connections.</p></div>
+              <div class="detail-row"><span>MATERIAL</span><p id="detail-material">—</p></div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="principles" aria-label="EcoBin design principles">
+          <div class="principle"><span class="principle-number">01</span><div><h3>Paper, engineered.</h3><p>Multi-ply recycled board gains strength from its folded geometry.</p></div></div>
+          <div class="principle"><span class="principle-number">02</span><div><h3>Metal, where it matters.</h3><p>Reusable brackets take stress off the fibre shell and simplify repair.</p></div></div>
+          <div class="principle"><span class="principle-number">03</span><div><h3>Designed to separate.</h3><p>Electronics and liners can be removed at end of life.</p></div></div>
+        </section>
+      </main>
+      <footer class="page-footer"><span>ECObin 1.0 <span class="footer-muted">· PRODUCT DESIGN STUDY</span></span><span>LESS WASTE. BETTER SYSTEMS.</span></footer>
+    </div>
+  </body>
+</html>
