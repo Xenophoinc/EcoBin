@@ -1,6 +1,6 @@
-# EcoBin 1.0
+# EcoBin 2.0
 
-An interactive product explorer for a proposed smart recycling bin built from reinforced cardboard and reusable metal parts.
+An interactive 3D engineering simulator for a smart recycling bin built from reinforced cardboard and reusable metal parts.
 
 ## Run locally
 
@@ -12,8 +12,10 @@ python3 -m http.server 8000
 
 ## Explore the model
 
-- Select a row in **Parts & materials** to inspect a component. Internal parts automatically open X-ray view.
-- Select the illustrated parts directly, including the exploded sensor, servo, controller board, and hinge hardware revealed in X-ray view.
-- Use the **X-ray view** switch to show or hide the internal assembly.
+- Drag or touch-drag to rotate the 3D assembly; scroll or pinch to zoom.
+- Use **X-ray** to reveal the frame, electronics, wiring, sorting gate and recycling bays.
+- Select any inventory row or visible 3D component to inspect purpose, operation, connections, power, material and position.
+- Open **Function tester** to simulate hand detection, lid servo motion, sorting and capacity updates.
+- Open the wiring schematic and component inventory from the lower control cards.
 
-The page is dependency-free and works as a static site.
+Three.js and OrbitControls are vendored locally, so the application remains a deployable static site on GitHub Pages.
